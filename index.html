@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP B1 Technical Timeline</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --border2: #21262d;
+    --text: #e6edf3;
+    --text-muted: #7d8590;
+    --text-dim: #484f58;
+    --accent: #2f81f7;
+    --accent-glow: rgba(47,129,247,0.15);
+
+    --cat-setup: #3fb950;
+    --cat-migration: #f78166;
+    --cat-config: #d2a8ff;
+    --cat-testing: #ffa657;
+    --cat-training: #79c0ff;
+    --cat-custom: #56d364;
+    --cat-integration: #ff7b72;
+    --cat-reports: #e3b341;
+
+    --van-sales: #ff6e40;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-body: 'Sora', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── Sticky Header ── */
+  .page-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,17,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-title h1 {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text);
+  }
+  .header-title span {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 6px 12px;
+    outline: none;
+    width: 200px;
+    transition: border-color 0.2s;
+  }
+  .search-box::placeholder { color: var(--text-dim); }
+  .search-box:focus { border-color: var(--accent); }
+
+  select.ctrl-select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    padding: 6px 10px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  select.ctrl-select:focus { border-color: var(--accent); }
+
+  .btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface); border-color: var(--accent); color: var(--text); }
+  .btn.active { background: var(--accent-glow); border-color: var(--accent); color: var(--accent); }
+
+  /* ── Main Layout ── */
+  .main-wrap {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 24px 28px;
+  }
+
+  /* ── Summary Cards ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: border-color 0.2s;
+  }
+  .summary-card:hover { border-color: var(--accent); }
+
+  .summary-card .label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .summary-card .value {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .summary-card .sub {
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  /* ── Filter Chips ── */
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-row .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-right: 4px;
+  }
+  .chip {
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    opacity: 0.55;
+  }
+  .chip:hover { opacity: 0.85; }
+  .chip.active { opacity: 1; border-color: currentColor; }
+
+  /* ── Timeline Container ── */
+  .timeline-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .timeline-header-row {
+    display: grid;
+    grid-template-columns: 320px 70px 1fr;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 57px;
+    z-index: 50;
+  }
+
+  .th-cell {
+    padding: 8px 14px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    border-right: 1px solid var(--border2);
+  }
+  .th-cell:last-child { border-right: none; }
+
+  /* Month bar inside timeline header */
+  .month-ruler {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .month-segment {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    border-left: 1px solid var(--border2);
+    white-space: nowrap;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* ── Task Row ── */
+  .task-row {
+    display: grid;
+    grid-template-columns: 320px 70px 1fr;
+    border-bottom: 1px solid var(--border2);
+    cursor: pointer;
+    transition: background 0.12s;
+    animation: fadeIn 0.2s ease forwards;
+  }
+  .task-row:last-child { border-bottom: none; }
+  .task-row:hover { background: rgba(47,129,247,0.05); }
+  .task-row.van-sales-row { border-left: 3px solid var(--van-sales); }
+  .task-row.integration-row { border-left: 3px solid var(--cat-integration); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .td-name {
+    padding: 10px 14px;
+    border-right: 1px solid var(--border2);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .td-name .task-title {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .task-row.van-sales-row .task-title { color: var(--van-sales); }
+
+  .cat-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    width: fit-content;
+  }
+
+  .td-dur {
+    padding: 10px 14px;
+    border-right: 1px solid var(--border2);
+    display: flex;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .td-bar {
+    padding: 10px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-track {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 18px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding: 0 7px;
+    font-size: 9px;
+    font-family: var(--font-mono);
+    color: rgba(255,255,255,0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    transition: filter 0.2s;
+    cursor: pointer;
+  }
+  .task-row:hover .bar-track { filter: brightness(1.25); }
+
+  /* empty state */
+  .no-results {
+    padding: 48px;
+    text-align: center;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: center;
+  }
+  .legend .legend-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    margin-right: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── Modal / Side Panel ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: flex-end;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.open { display: flex; }
+
+  .side-panel {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    width: 420px;
+    max-width: 95vw;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.22s ease;
+  }
+  @keyframes slideIn {
+    from { transform: translateX(40px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .panel-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 10;
+  }
+  .panel-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .panel-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s;
+  }
+  .panel-close:hover { border-color: var(--accent); color: var(--text); }
+
+  .panel-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail-group label {
+    display: block;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .detail-group .val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .duration-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .duration-pill span { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+  .date-bar-visual {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid var(--border2);
+  }
+  .date-bar-visual .bar-label {
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .mini-bar-wrap {
+    background: var(--bg);
+    border-radius: 4px;
+    height: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .summary-grid { grid-template-columns: repeat(2,1fr); }
+    .timeline-header-row,
+    .task-row { grid-template-columns: 200px 60px 1fr; }
+    .page-header { flex-direction: column; align-items: flex-start; }
+    .search-box { width: 160px; }
+  }
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+    .timeline-header-row,
+    .task-row { grid-template-columns: 150px 50px 1fr; }
+    .main-wrap { padding: 16px; }
+    .page-header { padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-title">
+    <h1>SAP B1 Technical Timeline</h1>
+    <span>Technical activities only</span>
+  </div>
+  <div class="header-controls">
+    <input class="search-box" type="text" id="searchInput" placeholder="Search tasks…">
+    <select class="ctrl-select" id="sortSelect">
+      <option value="start">Sort: Start Date</option>
+      <option value="finish">Sort: Finish Date</option>
+      <option value="duration">Sort: Duration</option>
+      <option value="category">Sort: Category</option>
+    </select>
+    <button class="btn" id="collapseBtn">Collapse All</button>
+  </div>
+</header>
+
+<div class="main-wrap">
+  <!-- Summary Cards -->
+  <div class="summary-grid" id="summaryGrid"></div>
+
+  <!-- Filter Chips -->
+  <div class="filter-row" id="filterRow">
+    <span class="label">Filter:</span>
+    <div class="chip active" data-cat="ALL" style="background:rgba(255,255,255,0.06);color:#e6edf3;border-color:rgba(255,255,255,0.2)">All</div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="timeline-wrap">
+    <div class="timeline-header-row" id="timelineHeader">
+      <div class="th-cell">Task</div>
+      <div class="th-cell">Duration</div>
+      <div class="th-cell" style="padding:0;position:relative;overflow:hidden">
+        <div class="month-ruler" id="monthRuler" style="height:34px;"></div>
+      </div>
+    </div>
+    <div id="taskList"></div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend" id="legendBar">
+    <span class="legend-label">Legend:</span>
+  </div>
+</div>
+
+<!-- Side Panel Overlay -->
+<div class="overlay" id="overlay">
+  <div class="side-panel" id="sidePanel">
+    <div class="panel-header" id="panelHeader">
+      <h2 id="panelTitle">Task Detail</h2>
+      <div id="panelBadge"></div>
+      <button class="panel-close" id="panelClose">✕</button>
+    </div>
+    <div class="panel-body" id="panelBody"></div>
+  </div>
+</div>
+
+<script>
+// ── Dataset ──────────────────────────────────────────────────────────────────
+const RAW = [
+  { id:1,  name:"System Build, Data Migration Preparations, Layouts Customization", dur:20, start:"2026-04-01", finish:"2026-04-28", cat:"Setup" },
+  { id:2,  name:"Define and prepare data migration",                                dur:5,  start:"2026-04-29", finish:"2026-05-05", cat:"Migration" },
+  { id:3,  name:"System initialization",                                            dur:2,  start:"2026-05-06", finish:"2026-05-07", cat:"Configuration" },
+  { id:4,  name:"System configuration",                                             dur:3,  start:"2026-05-10", finish:"2026-05-12", cat:"Configuration" },
+  { id:5,  name:"Data migration",                                                   dur:5,  start:"2026-05-13", finish:"2026-05-19", cat:"Migration" },
+  { id:6,  name:"Users and authorizations",                                         dur:5,  start:"2026-05-20", finish:"2026-05-26", cat:"Configuration" },
+  { id:7,  name:"System unit testing",                                              dur:1,  start:"2026-05-27", finish:"2026-05-27", cat:"Testing" },
+  { id:8,  name:"Plan end user training",                                           dur:1,  start:"2026-05-28", finish:"2026-05-28", cat:"Training" },
+  { id:9,  name:"Review project phase",                                             dur:1,  start:"2026-05-31", finish:"2026-05-31", cat:"Configuration" },
+  { id:10, name:"System Setup and Configuration – Customization Functions",         dur:75, start:"2026-06-18", finish:"2026-09-30", cat:"Customization" },
+  { id:11, name:"Customization – Add-ons",                                          dur:75, start:"2026-06-18", finish:"2026-09-30", cat:"Customization" },
+  { id:12, name:"Customization – Integrations",                                     dur:30, start:"2026-06-18", finish:"2026-07-29", cat:"Integration" },
+  { id:13, name:"Integration – iNexto Stock Tracking (2D Barcode Management)",     dur:5,  start:"2026-06-18", finish:"2026-06-24", cat:"Integration" },
+  { id:14, name:"Application Integrations: Source ERP → Other Applications",       dur:10, start:"2026-06-18", finish:"2026-07-01", cat:"Integration" },
+  { id:15, name:"Application Integrations: Other Applications → Source ERP",       dur:10, start:"2026-06-18", finish:"2026-07-01", cat:"Integration" },
+  { id:16, name:"Integration – Van Sales: ERP ↔ Van Application",                  dur:30, start:"2026-06-18", finish:"2026-07-29", cat:"Integration", vanSales:true },
+  { id:17, name:"Integration – Financially to SAP as JE (Salary, Leave, Indemnity)",dur:5, start:"2026-06-18", finish:"2026-06-24", cat:"Integration" },
+  { id:18, name:"Development – Custom Reports/Forms (Up to 30 Reports)",           dur:10, start:"2026-06-18", finish:"2026-07-01", cat:"Reports" },
+  { id:19, name:"Data migration",                                                   dur:10, start:"2026-08-02", finish:"2026-08-13", cat:"Migration" },
+  { id:20, name:"Users and authorizations",                                         dur:5,  start:"2026-08-16", finish:"2026-08-20", cat:"Configuration" },
+  { id:21, name:"System unit testing",                                              dur:2,  start:"2026-08-23", finish:"2026-08-24", cat:"Testing" },
+  { id:22, name:"Plan end user training",                                           dur:2,  start:"2026-08-25", finish:"2026-08-26", cat:"Training" },
+  { id:23, name:"Review project phase",                                             dur:2,  start:"2026-08-27", finish:"2026-08-30", cat:"Configuration" },
+];
+
+const CAT_COLORS = {
+  Setup:         { bg:"rgba(63,185,80,0.2)",   fg:"#3fb950",  bar:"rgba(63,185,80,0.55)"   },
+  Migration:     { bg:"rgba(247,129,102,0.2)", fg:"#f78166",  bar:"rgba(247,129,102,0.55)" },
+  Configuration: { bg:"rgba(210,168,255,0.2)", fg:"#d2a8ff",  bar:"rgba(210,168,255,0.55)" },
+  Testing:       { bg:"rgba(255,166,87,0.2)",  fg:"#ffa657",  bar:"rgba(255,166,87,0.55)"  },
+  Training:      { bg:"rgba(121,192,255,0.2)", fg:"#79c0ff",  bar:"rgba(121,192,255,0.55)" },
+  Customization: { bg:"rgba(86,211,100,0.2)",  fg:"#56d364",  bar:"rgba(86,211,100,0.55)"  },
+  Integration:   { bg:"rgba(255,123,114,0.2)", fg:"#ff7b72",  bar:"rgba(255,123,114,0.55)" },
+  Reports:       { bg:"rgba(227,179,65,0.2)",  fg:"#e3b341",  bar:"rgba(227,179,65,0.55)"  },
+};
+
+// ── State ────────────────────────────────────────────────────────────────────
+let tasks = [];
+let timelineStart, timelineEnd, totalDays;
+let activeFilter = "ALL";
+let collapsed = false;
+let selectedTask = null;
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+function parseDate(s) { return new Date(s + "T00:00:00"); }
+function fmtDate(d) {
+  return d.toLocaleDateString("en-GB", { day:"2-digit", month:"short", year:"numeric" });
+}
+function daysBetween(a, b) {
+  return Math.round((b - a) / 86400000);
+}
+
+function init() {
+  tasks = RAW.map(r => ({
+    ...r,
+    startDate: parseDate(r.start),
+    finishDate: parseDate(r.finish),
+  }));
+
+  const allStarts  = tasks.map(t => t.startDate);
+  const allFinish  = tasks.map(t => t.finishDate);
+  timelineStart = new Date(Math.min(...allStarts));
+  timelineEnd   = new Date(Math.max(...allFinish));
+  // pad slightly
+  timelineStart.setDate(timelineStart.getDate() - 4);
+  timelineEnd.setDate(timelineEnd.getDate() + 4);
+  totalDays = daysBetween(timelineStart, timelineEnd);
+
+  renderSummary();
+  renderFilters();
+  renderMonthRuler();
+  renderLegend();
+  renderTasks();
+  bindEvents();
+}
+
+// ── Summary ──────────────────────────────────────────────────────────────────
+function renderSummary() {
+  const integrations = tasks.filter(t => t.cat === "Integration").length;
+  const earliest = tasks.reduce((m,t) => t.startDate < m ? t.startDate : m, tasks[0].startDate);
+  const latest   = tasks.reduce((m,t) => t.finishDate > m ? t.finishDate : m, tasks[0].finishDate);
+
+  const cards = [
+    { label:"Total Technical Items", value: tasks.length, sub:"across all categories" },
+    { label:"Project Start",  value: fmtDate(earliest), sub:"earliest activity" },
+    { label:"Project Finish", value: fmtDate(latest),   sub:"latest activity" },
+    { label:"Integration Items", value: integrations,   sub:"integration tasks" },
+  ];
+
+  document.getElementById("summaryGrid").innerHTML = cards.map(c => `
+    <div class="summary-card">
+      <div class="label">${c.label}</div>
+      <div class="value">${c.value}</div>
+      <div class="sub">${c.sub}</div>
+    </div>
+  `).join("");
+}
+
+// ── Filters ──────────────────────────────────────────────────────────────────
+function renderFilters() {
+  const cats = [...new Set(tasks.map(t => t.cat))];
+  const row = document.getElementById("filterRow");
+  cats.forEach(cat => {
+    const c = CAT_COLORS[cat];
+    const chip = document.createElement("div");
+    chip.className = "chip";
+    chip.dataset.cat = cat;
+    chip.textContent = cat;
+    chip.style.background = c.bg;
+    chip.style.color = c.fg;
+    row.appendChild(chip);
+  });
+
+  row.addEventListener("click", e => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    activeFilter = chip.dataset.cat;
+    row.querySelectorAll(".chip").forEach(ch => ch.classList.remove("active"));
+    chip.classList.add("active");
+    renderTasks();
+  });
+}
+
+// ── Month Ruler ───────────────────────────────────────────────────────────────
+function renderMonthRuler() {
+  const ruler = document.getElementById("monthRuler");
+  ruler.innerHTML = "";
+
+  let d = new Date(timelineStart.getFullYear(), timelineStart.getMonth(), 1);
+  while (d <= timelineEnd) {
+    const segStart = d < timelineStart ? timelineStart : d;
+    const pct = daysBetween(timelineStart, segStart) / totalDays * 100;
+    const label = d.toLocaleDateString("en-GB", { month:"short", year:"2-digit" });
+
+    const seg = document.createElement("div");
+    seg.className = "month-segment";
+    seg.style.left = pct + "%";
+    seg.textContent = label;
+    ruler.appendChild(seg);
+
+    d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
+  }
+}
+
+// ── Legend ────────────────────────────────────────────────────────────────────
+function renderLegend() {
+  const bar = document.getElementById("legendBar");
+  Object.entries(CAT_COLORS).forEach(([cat, c]) => {
+    const item = document.createElement("div");
+    item.className = "legend-item";
+    item.innerHTML = `<div class="legend-dot" style="background:${c.bar}"></div>${cat}`;
+    bar.appendChild(item);
+  });
+  // Van Sales marker
+  const vs = document.createElement("div");
+  vs.className = "legend-item";
+  vs.innerHTML = `<div class="legend-dot" style="background:var(--van-sales)"></div>Van Sales <em style="font-size:10px;color:var(--text-dim)">(highlighted)</em>`;
+  bar.appendChild(vs);
+}
+
+// ── Render Tasks ─────────────────────────────────────────────────────────────
+function getFiltered() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const sort = document.getElementById("sortSelect").value;
+
+  let list = tasks.filter(t => {
+    if (activeFilter !== "ALL" && t.cat !== activeFilter) return false;
+    if (q && !t.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sort === "start")    return a.startDate - b.startDate;
+    if (sort === "finish")   return a.finishDate - b.finishDate;
+    if (sort === "duration") return b.dur - a.dur;
+    if (sort === "category") return a.cat.localeCompare(b.cat);
+    return 0;
+  });
+
+  return list;
+}
+
+function renderTasks() {
+  const list = getFiltered();
+  const container = document.getElementById("taskList");
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="no-results">No tasks match the current filter.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((t, i) => {
+    const c = CAT_COLORS[t.cat];
+    const offsetPct = daysBetween(timelineStart, t.startDate) / totalDays * 100;
+    const widthPct  = (t.dur / totalDays) * 100;
+
+    const rowClass = t.vanSales ? "task-row van-sales-row"
+                   : t.cat === "Integration" ? "task-row integration-row"
+                   : "task-row";
+
+    const barColor = t.vanSales ? "rgba(255,110,64,0.75)" : c.bar;
+
+    if (collapsed) return "";
+
+    return `
+      <div class="${rowClass}" data-id="${t.id}" style="animation-delay:${i*0.02}s">
+        <div class="td-name">
+          <div class="task-title">${t.name}</div>
+          <div class="cat-badge" style="background:${c.bg};color:${c.fg}">${t.cat}</div>
+        </div>
+        <div class="td-dur">${t.dur}d</div>
+        <div class="td-bar">
+          <div class="bar-track" style="left:${offsetPct}%;width:max(${widthPct}%,28px);background:${barColor}">
+            ${t.dur > 5 ? fmtDate(t.startDate).split(" ")[0] : ""}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ── Side Panel ────────────────────────────────────────────────────────────────
+function openPanel(id) {
+  const t = tasks.find(x => x.id === id);
+  if (!t) return;
+  selectedTask = t;
+
+  const c = CAT_COLORS[t.cat];
+  document.getElementById("panelTitle").textContent = t.name;
+  document.getElementById("panelBadge").innerHTML =
+    `<span class="cat-badge" style="background:${c.bg};color:${c.fg};margin-top:6px">${t.cat}</span>`;
+
+  // Build mini-bar (relative position within full timeline)
+  const offsetPct = daysBetween(timelineStart, t.startDate) / totalDays * 100;
+  const widthPct  = t.dur / totalDays * 100;
+
+  document.getElementById("panelBody").innerHTML = `
+    <div class="duration-pill">${t.dur} <span>working days</span></div>
+
+    <div class="detail-row">
+      <div class="detail-group">
+        <label>Start Date</label>
+        <div class="val">${fmtDate(t.startDate)}</div>
+      </div>
+      <div class="detail-group">
+        <label>Finish Date</label>
+        <div class="val">${fmtDate(t.finishDate)}</div>
+      </div>
+    </div>
+
+    <div class="detail-group">
+      <label>Category</label>
+      <div class="val">${t.cat}</div>
+    </div>
+
+    ${t.vanSales ? `<div class="detail-group">
+      <label>Tag</label>
+      <div class="val" style="color:var(--van-sales)">⚡ Van Sales – Priority Integration</div>
+    </div>` : ""}
+
+    <div class="date-bar-visual">
+      <div class="bar-label">Timeline Position</div>
+      <div class="mini-bar-wrap">
+        <div class="mini-bar-fill" style="left:${offsetPct}%;width:${Math.max(widthPct,2)}%;background:${t.vanSales ? "var(--van-sales)" : c.bar}"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;color:var(--text-dim);font-family:var(--font-mono)">
+        <span>${fmtDate(timelineStart)}</span>
+        <span>${fmtDate(timelineEnd)}</span>
+      </div>
+    </div>
+
+    <div class="detail-group">
+      <label>Task ID</label>
+      <div class="val" style="color:var(--text-dim)">#${String(t.id).padStart(2,"0")}</div>
+    </div>
+  `;
+
+  document.getElementById("overlay").classList.add("open");
+}
+
+function closePanel() {
+  document.getElementById("overlay").classList.remove("open");
+  selectedTask = null;
+}
+
+// ── Events ────────────────────────────────────────────────────────────────────
+function bindEvents() {
+  document.getElementById("taskList").addEventListener("click", e => {
+    const row = e.target.closest(".task-row");
+    if (!row) return;
+    openPanel(Number(row.dataset.id));
+  });
+
+  document.getElementById("panelClose").addEventListener("click", closePanel);
+  document.getElementById("overlay").addEventListener("click", e => {
+    if (e.target === document.getElementById("overlay")) closePanel();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderTasks);
+  document.getElementById("sortSelect").addEventListener("change", renderTasks);
+
+  document.getElementById("collapseBtn").addEventListener("click", () => {
+    collapsed = !collapsed;
+    document.getElementById("collapseBtn").textContent = collapsed ? "Expand All" : "Collapse All";
+    renderTasks();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closePanel();
+  });
+}
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
